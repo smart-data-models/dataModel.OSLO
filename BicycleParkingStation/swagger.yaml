@@ -1,52 +1,101 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    BicycleParkingStation: 
-      $ref: "https://smart-data-models.github.io/dataModel.OSLO/BicycleParkingStation/model.yaml#/BicycleParkingStation"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OSLO/BicycleParkingStation/swagger.yaml
 info:
-  description:  |
-    Bicycle Parking Station Schema meeting Passenger Transport Hubs AP Schema specification
   title: BicycleParkingStation
-  version: "1.0.0"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - BicycleParkingStation
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OSLO/BicycleParkingStation/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OSLO/BicycleParkingStation/examples/example-normalized.jsonld"
+  description: Bicycle Parking Station Schema meeting Passenger Transport Hubs AP Schema specification
+  version: 1.0.0
+externalDocs:
+  description: BicycleParkingStation data model
+  url: https://github.com/smart-data-models/dataModel.OSLO/tree/master/BicycleParkingStation
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getBicycleParkingStationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - BicycleParkingStation
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/BicycleParkingStation'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OSLO/BicycleParkingStation/examples/example.jsonld'
+                  value:
+                  - id: https://blue-bike.be/stations/141
+                    type: BicycleParkingStation
+                    ParkingFacility.capacity:
+                      type: Capacity
+                      Capacity.total: 20
+                    InfrastructureElement.geometry:
+                      type: Geometry
+                      Geometry.asWkt: POINT(3.313743000000 50.855703000000)
+                    location:
+                      type: Point
+                      coordinates:
+                      - 3.313743
+                      - 50.855703
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OSLO/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OSLO/BicycleParkingStation/examples/example-normalized.jsonld'
+                  value:
+                  - id: https://blue-bike.be/stations/141
+                    type: BicycleParkingStation
+                    ParkingFacility.capacity:
+                      type: Property
+                      value:
+                        type: Capacity
+                        Capacity.total:
+                          type: Property
+                          value: 20
+                    InfrastructureElement.geometry:
+                      type: Property
+                      value:
+                        type: Geometry
+                        Geometry.wkt:
+                          type: Property
+                          value: POINT(3.313743000000 50.855703000000)
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 3.313743
+                        - 50.855703
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OSLO/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    BicycleParkingStation:
+      $ref: https://smart-data-models.github.io/dataModel.OSLO/BicycleParkingStation/model.yaml#/BicycleParkingStation

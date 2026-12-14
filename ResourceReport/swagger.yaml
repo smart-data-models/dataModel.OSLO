@@ -1,52 +1,127 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ResourceReport: 
-      $ref: "https://smart-data-models.github.io/dataModel.OSLO/ResourceReport/model.yaml#/ResourceReport"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OSLO/ResourceReport/swagger.yaml
 info:
-  description:  |
-    Resource Report Schema meeting Passenger Transport Hubs AP Schema specification. A summary of resources connected to mobility services based on defined filters by the person requesting the report.
   title: ResourceReport
-  version: "0.0.3"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ResourceReport
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OSLO/ResourceReport/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OSLO/ResourceReport/examples/example-normalized.jsonld"
+  description: Resource Report Schema meeting Passenger Transport Hubs AP Schema specification. A summary of resources connected to mobility services based on defined filters by the person requesting the report.
+  version: 0.0.3
+externalDocs:
+  description: ResourceReport data model
+  url: https://github.com/smart-data-models/dataModel.OSLO/tree/master/ResourceReport
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getResourceReportEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ResourceReport
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ResourceReport'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OSLO/ResourceReport/examples/example.jsonld'
+                  value:
+                  - id: http://example.org/resourcereport/1
+                    type: ResourceReport
+                    ResourceReport.actuator:
+                      type: ActuatorType
+                      ActuatorType.preferredLabel: human
+                    ResourceReport.location:
+                      object: https://blue-bike.be/stations/141
+                    ResourceReport.meansOfTransport:
+                      type: MeansOfTransport
+                      MeansOfTransport.preferredLabel: bicycle
+                    ResourceReport.number: 5
+                    ResourceReport.service:
+                      object: https://blue-bike.be/#me
+                    ResourceReport.status:
+                      type: ResourceStatus
+                      ResourceStatus.preferredLabel: available
+                    ResourceReport.type:
+                      type: ResourceType
+                      ResourceType.preferredLabel: vehicle
+                    location:
+                      type: Point
+                      coordinates:
+                      - 3.313743
+                      - 50.855703
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OSLO/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OSLO/ResourceReport/examples/example-normalized.jsonld'
+                  value:
+                  - id: http://example.org/resourcereport/1
+                    type: ResourceReport
+                    ResourceReport.actuator:
+                      type: Property
+                      value:
+                        type: ActuatorType
+                        ActuatorType.preferredLabel: human
+                    ResourceReport.location:
+                      type: Property
+                      value: https://blue-bike.be/stations/141
+                    ResourceReport.meansOfTransport:
+                      type: Property
+                      value:
+                        type: MeansOfTransport
+                        MeansOfTransport.preferredLabel: bicycle
+                    ResourceReport.number:
+                      type: Property
+                      value: 5
+                    ResourceReport.service:
+                      type: Property
+                      value: https://blue-bike.be/#me
+                    ResourceReport.status:
+                      type: Property
+                      value:
+                        type: ResourceStatus
+                        ResourceStatus.preferredLabel: available
+                    ResourceReport.type:
+                      type: Property
+                      value:
+                        type: ResourceType
+                        ResourceType.preferredLabel: vehicle
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 3.313743
+                        - 50.855703
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OSLO/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    ResourceReport:
+      $ref: https://smart-data-models.github.io/dataModel.OSLO/ResourceReport/model.yaml#/ResourceReport
