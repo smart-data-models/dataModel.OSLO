@@ -5,7 +5,7 @@ ResourceReportForecast:
       description: Engine of the means of transport
       properties:
         ActuatorType.preferredLabel:
-          description: 'Preferred label. Enum:''combustionEngine, electric, electricWithSupport, human'''
+          description: Preferred label. Enum:'combustionEngine, electric, electricWithSupport, human'
           enum:
             - combustionEngine
             - electric
@@ -13,7 +13,7 @@ ResourceReportForecast:
             - human
           type: string
           x-ngsi:
-            model: " http://www.w3.org/2004/02/skos/core#prefLabel"
+            model: ' http://www.w3.org/2004/02/skos/core#prefLabel'
             type: Property
         type:
           enum:
@@ -24,10 +24,10 @@ ResourceReportForecast:
         - ActuatorType.preferredLabel
       type: object
       x-ngsi:
-        model: "https://purl.eu/ns/mobility/passenger-transport-hubs#actuator"
+        model: https://purl.eu/ns/mobility/passenger-transport-hubs#actuator
         type: Property
     ResourceReport.location:
-      description: 'Location of the Resource. This could be a bike parking station or the real-time location of the vehicle, e.g. in free-floating part transport'
+      description: Location of the Resource. This could be a bike parking station or the real-time location of the vehicle, e.g. in free-floating part transport
       properties:
         object:
           format: uri
@@ -36,13 +36,13 @@ ResourceReportForecast:
           type: string
       type: object
       x-ngsi:
-        model: "https://purl.eu/ns/mobility/passenger-transport-hubs#location"
+        model: https://purl.eu/ns/mobility/passenger-transport-hubs#location
         type: Property
     ResourceReport.meansOfTransport:
       description: The type of means of transport of the Resource
       properties:
         MeansOfTransport.preferredLabel:
-          description: 'Preferred label. Enum:''airplane, bicycle, boat, bus, car, escalator, lift, motorcycle, onFoot, pedelec, scooter, skateboard, step, subway, train, tram, treadmill, truck'''
+          description: Preferred label. Enum:'airplane, bicycle, boat, bus, car, escalator, lift, motorcycle, onFoot, pedelec, scooter, skateboard, step, subway, train, tram, treadmill, truck'
           enum:
             - airplane
             - bicycle
@@ -64,7 +64,7 @@ ResourceReportForecast:
             - truck
           type: string
           x-ngsi:
-            model: " http://www.w3.org/2004/02/skos/core#prefLabel"
+            model: ' http://www.w3.org/2004/02/skos/core#prefLabel'
             type: Property
         type:
           enum:
@@ -75,13 +75,13 @@ ResourceReportForecast:
         - MeansOfTransport.preferredLabel
       type: object
       x-ngsi:
-        model: "https://purl.eu/ns/mobility/passenger-transport-hubs#Mobiliteitsdienst.vervoermiddel"
+        model: https://purl.eu/ns/mobility/passenger-transport-hubs#Mobiliteitsdienst.vervoermiddel
         type: Property
     ResourceReport.number:
       description: The number of resources
       type: number
       x-ngsi:
-        model: "https://purl.eu/ns/mobility/passenger-transport-hubs#number"
+        model: https://purl.eu/ns/mobility/passenger-transport-hubs#number
         type: Property
     ResourceReport.reportTime:
       description: Point in time for which the report is valid
@@ -100,13 +100,13 @@ ResourceReportForecast:
           type: string
       type: object
       x-ngsi:
-        model: "https://purl.eu/ns/mobility/passenger-transport-hubs#service"
+        model: https://purl.eu/ns/mobility/passenger-transport-hubs#service
         type: Property
     ResourceReport.status:
-      description: 'State of a Resource. E.g. reserved, inactive, available. Determines whether a resource can be used'
+      description: State of a Resource. E.g. reserved, inactive, available. Determines whether a resource can be used
       properties:
         ResourceStatus.preferredLabel:
-          description: 'Preferred label. Enum:''available, deleted, inactive, inUse, relocated, reserved, unavailable'''
+          description: Preferred label. Enum:'available, deleted, inactive, inUse, relocated, reserved, unavailable'
           enum:
             - available
             - deleted
@@ -117,7 +117,7 @@ ResourceReportForecast:
             - unavailable
           type: string
           x-ngsi:
-            model: " http://www.w3.org/2004/02/skos/core#prefLabel"
+            model: ' http://www.w3.org/2004/02/skos/core#prefLabel'
             type: Property
         type:
           enum:
@@ -128,13 +128,13 @@ ResourceReportForecast:
         - ResourceStatus.preferredLabel
       type: object
       x-ngsi:
-        model: "https://purl.eu/ns/mobility/passenger-transport-hubs#status"
+        model: https://purl.eu/ns/mobility/passenger-transport-hubs#status
         type: Property
     ResourceReport.type:
       description: Nature of the Resource
       properties:
         ResourceType.preferredLabel:
-          description: 'Preferred label. Enum:''chargingStation, parkingSpace, room, seating, vehicle'''
+          description: Preferred label. Enum:'chargingStation, parkingSpace, room, seating, vehicle'
           enum:
             - chargingStation
             - parkingSpace
@@ -143,7 +143,7 @@ ResourceReportForecast:
             - vehicle
           type: string
           x-ngsi:
-            model: " http://www.w3.org/2004/02/skos/core#prefLabel"
+            model: ' http://www.w3.org/2004/02/skos/core#prefLabel'
             type: Property
         type:
           enum:
@@ -160,36 +160,36 @@ ResourceReportForecast:
       description: The mailing address
       properties:
         addressCountry:
-          description: 'The country. For example, Spain'
+          description: The country. For example, Spain
           type: string
           x-ngsi:
             model: https://schema.org/addressCountry
             type: Property
         addressLocality:
-          description: 'The locality in which the street address is, and which is in the region'
+          description: The locality in which the street address is, and which is in the region
           type: string
           x-ngsi:
             model: https://schema.org/addressLocality
             type: Property
         addressRegion:
-          description: 'The region in which the locality is, and which is in the country'
+          description: The region in which the locality is, and which is in the country
           type: string
           x-ngsi:
             model: https://schema.org/addressRegion
             type: Property
         district:
-          description: 'A district is a type of administrative division that, in some countries, is managed by the local government'
+          description: A district is a type of administrative division that, in some countries, is managed by the local government
           type: string
           x-ngsi:
             type: Property
         postOfficeBoxNumber:
-          description: 'The post office box number for PO box addresses. For example, 03578'
+          description: The post office box number for PO box addresses. For example, 03578
           type: string
           x-ngsi:
             model: https://schema.org/postOfficeBoxNumber
             type: Property
         postalCode:
-          description: 'The postal code. For example, 24004'
+          description: The postal code. For example, 24004
           type: string
           x-ngsi:
             model: https://schema.org/https://schema.org/postalCode
@@ -258,22 +258,28 @@ ResourceReportForecast:
             type: Property
       description: Unique identifier of the entity
       x-ngsi:
-        type: Property
+        type: Relationship
     location:
-      description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+      description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
       oneOf:
         - description: Geojson reference to the item. Point
           properties:
             bbox:
+              description: BBox of the  Point
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Point
               items:
                 type: number
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Point
@@ -288,11 +294,15 @@ ResourceReportForecast:
         - description: Geojson reference to the item. LineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the LineString
               items:
                 items:
                   type: number
@@ -300,6 +310,8 @@ ResourceReportForecast:
                 type: array
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - LineString
@@ -314,11 +326,15 @@ ResourceReportForecast:
         - description: Geojson reference to the item. Polygon
           properties:
             bbox:
+              description: BBox coordinates of the Polygon
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Polygon
               items:
                 items:
                   items:
@@ -328,6 +344,8 @@ ResourceReportForecast:
                 minItems: 4
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Polygon
@@ -342,17 +360,23 @@ ResourceReportForecast:
         - description: Geojson reference to the item. MultiPoint
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MulitPoint
               items:
                 items:
                   type: number
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPoint
@@ -367,11 +391,15 @@ ResourceReportForecast:
         - description: Geojson reference to the item. MultiLineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MultiLineString
               items:
                 items:
                   items:
@@ -381,6 +409,8 @@ ResourceReportForecast:
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiLineString
@@ -400,6 +430,7 @@ ResourceReportForecast:
               minItems: 4
               type: array
             coordinates:
+              description: Coordinates of the MultiPolygon
               items:
                 items:
                   items:
@@ -411,6 +442,8 @@ ResourceReportForecast:
                   type: array
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPolygon
@@ -447,7 +480,7 @@ ResourceReportForecast:
               type: Property
         description: Unique identifier of the entity
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         type: Property
@@ -464,7 +497,7 @@ ResourceReportForecast:
       x-ngsi:
         type: Property
     source:
-      description: 'A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object'
+      description: A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object
       type: string
       x-ngsi:
         type: Property
@@ -500,8 +533,8 @@ ResourceReportForecast:
     - type
     - ResourceReport.number
   type: object
-  x-derived-from: ""
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2022 Contributors to Smart Data Models Program'
+  x-derived-from: ''
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.OSLO/blob/master/ResourceReportForecast/LICENSE.md
   x-model-schema: https://github.com/smart-data-models/dataModel.OSLO/raw/master/ResourceReport/schema.json
   x-model-tags: GreenMov
