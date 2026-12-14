@@ -7,7 +7,7 @@ Version: 0.0.2
 Resource Report Forecast Schema meeting Passenger Transport Hubs AP Schema specification. A summary of the expectations of the resources connected to mobility services based on defined filters by the person requesting the report.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.OSLO/ResourceReportForecast/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.OSLO/ResourceReportForecast/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.OSLO/blob/master/ResourceReportForecast/doc/spec.md)
 
